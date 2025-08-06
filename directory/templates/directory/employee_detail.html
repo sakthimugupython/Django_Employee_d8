@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head><title>Employee Detail</title></head>
+<body>
+<ul>
+    {% for crumb in breadcrumb %}
+        {% if not forloop.last %}
+            <li style="display:inline"><a href="{{ crumb.url }}">{{ crumb.name }}</a> &gt; </li>
+        {% else %}
+            <li style="display:inline">{{ crumb.name }}</li>
+        {% endif %}
+    {% endfor %}
+</ul>
+<h1>{{ employee.name }}</h1>
+<p><strong>Department:</strong> {{ employee.department }}</p>
+<p><strong>Position:</strong> {{ employee.position }}</p>
+<p><strong>Email:</strong> {{ employee.email }}</p>
+<p><strong>Phone:</strong> {{ employee.phone }}</p>
+<p><strong>Address:</strong> {{ employee.address }}</p>
+<a href="{% url 'employee-list' %}">Back to list</a>
+{% if user.is_staff %}
+    | <a href="{% url 'employee-edit' employee.pk %}">Edit</a> | <a href="{% url 'employee-delete' employee.pk %}">Delete</a>
+{% endif %}
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head><title>Employee Directory</title></head>
+<body>
+<h1>Employee Directory</h1>
+<form method="get">
+    <label>Department:</label>
+    <select name="department">
+        <option value="">All</option>
+        {% for code, name in departments %}
+            <option value="{{ code }}" {% if selected_department == code %}selected{% endif %}>{{ name }}</option>
+        {% endfor %}
+    </select>
+    <button type="submit">Filter</button>
+</form>
+<table border="1">
+    <tr><th>Name</th><th>Department</th><th>Position</th><th>Email</th><th>Phone</th><th>Actions</th></tr>
+    {% for employee in employees %}
+    <tr>
+        <td><a href="{% url 'employee-detail' employee.pk %}">{{ employee.name }}</a></td>
+        <td>{{ employee.department }}</td>
+        <td>{{ employee.position }}</td>
+        <td>{{ employee.email }}</td>
+        <td>{{ employee.phone }}</td>
+        <td>
+            {% if user.is_staff %}
+                <a href="{% url 'employee-edit' employee.pk %}">Edit</a> |
+                <a href="{% url 'employee-delete' employee.pk %}">Delete</a>
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% if user.is_staff %}
+    <a href="{% url 'employee-add' %}">Add Employee</a><br>
+{% endif %}
+<div>
+    {% if is_paginated %}
+        {% if page_obj.has_previous %}
+            <a href="?page={{ page_obj.previous_page_number }}&department={{ selected_department }}">Previous</a>
+        {% endif %}
+        Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+        {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}&department={{ selected_department }}">Next</a>
+        {% endif %}
+    {% endif %}
+</div>
+</body>
+</html>

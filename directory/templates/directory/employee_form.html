@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html>
+<head><title>Employee Form</title></head>
+<body>
+<h1>{% if object %}Edit{% else %}Add{% endif %} Employee</h1>
+<form method="post">{% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Save</button>
+</form>
+<a href="{% url 'employee-list' %}">Back to list</a>
+</body>
+</html>
